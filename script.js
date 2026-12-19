@@ -20,8 +20,14 @@ const PRODUCTS = [
     name: "Green Aura Hair Oil",
     variants: [ { label: "100ml", price: 400 }, { label: "200ml", price: 800 } ],
     featured: true,
-    image: "images/hair-oil.jpg",
-    alt: "Green Aura Hair Oil বোতল",
+    // ছবি: প্রথম ছবিটি সবার আগে বড় করে দেখাবে (signature photo)। ছবি না থাকলে placeholder দেখাবে।
+    // ছবির ফাইল index.html এর পাশেই রাখুন, নাম ছোট হাতের অক্ষরে।
+    images: [
+      { src: "hair-oil.jpg",    alt: "Green Aura Hair Oil সিগনেচার বোতল" },
+      { src: "making.jpg",      alt: "Green Aura Hair Oil তৈরির প্রক্রিয়া" },
+      { src: "ingredients.jpg", alt: "Green Aura Hair Oil এর উপাদান" },
+      { src: "bottles.jpg",     alt: "সাজানো Green Aura বোতলের সারি" }
+    ],
     short: "আমাদের সিগনেচার হেয়ার অয়েল।",
     description: "EDIT: এখানে নিজের ভাষায় তেলের বর্ণনা লিখুন। প্রমাণ ছাড়া চিকিৎসা বা নিশ্চিত ফলাফলের দাবি করবেন না।",
     ingredients: ["EDIT: উপাদান ১", "EDIT: উপাদান ২", "EDIT: উপাদান ৩"],
@@ -44,7 +50,17 @@ const lines = () => cart.map(c => { const p = find(c.id); const v = p && p.varia
 const total = () => lines().reduce((t, l) => t + l.v.price * l.qty, 0);
 
 const PH = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect width="200" height="200" fill="#dfe6d6"/><path d="M60 170c5-50 20-80 50-100-5 35-15 70-50 100z" fill="#a9b89e"/><rect x="82" y="60" width="36" height="90" rx="10" fill="#efe6d2" stroke="#1f3a2d" stroke-width="2"/><rect x="92" y="46" width="16" height="16" rx="3" fill="#1f3a2d"/></svg>');
-const img = (p, eager) => `<img class="pimg" src="${esc(p.image || PH)}" alt="${esc(p.alt || p.name)}" width="600" height="600" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'}>`;
+const pics = p => p.images || [{ src: p.image, alt: p.alt }];
+const tag = (pic, p, extra) => `<img class="pimg" src="${esc(pic.src || PH)}" alt="${esc(pic.alt || p.name)}" width="600" height="600" ${extra}>`;
+const img = (p, eager) => tag(pics(p)[0], p, eager ? 'fetchpriority="high"' : 'loading="lazy"');
+const gallery = p => {
+  const ps = pics(p), many = ps.length > 1;
+  return `<div class="slider-wrap"><div class="slider" id="slider" tabindex="0" aria-label="পণ্যের ছবির স্লাইডার">${ps.map((x, i) => `<div class="slide">${tag(x, p, i ? 'loading="lazy"' : 'fetchpriority="high"')}</div>`).join("")}</div>` +
+    (many ? `<button type="button" class="arrow prev" data-slide="-1" aria-label="আগের ছবি">&#8249;</button><button type="button" class="arrow next" data-slide="1" aria-label="পরের ছবি">&#8250;</button>` : "") + `</div>` +
+    (many ? `<div class="thumbs">${ps.map((x, i) => `<button type="button" class="thumb${i ? "" : " on"}" data-thumb="${i}" aria-label="ছবি ${i + 1} দেখুন">${tag(x, p, 'loading="lazy"')}</button>`).join("")}</div>` : "");
+};
+const goSlide = i => { const sl = $("#slider"); if (sl) sl.scrollTo({ left: i * sl.clientWidth, behavior: "smooth" }); };
+const curSlide = () => { const sl = $("#slider"); return sl ? Math.round(sl.scrollLeft / sl.clientWidth) : 0; };
 const fixImgs = () => document.querySelectorAll(".pimg").forEach(i => { i.onerror = () => { i.onerror = null; i.src = PH; }; if (i.complete && !i.naturalWidth) i.onerror(); });
 
 function variantsHTML(p, scope) {
@@ -65,7 +81,7 @@ function renderProducts() {
     </article>`).join("");
   const f = PRODUCTS.find(p => p.featured) || PRODUCTS[0];
   if (!f) return;
-  $("#heroImg").innerHTML = img(f, true);
+  $("#heroImg").innerHTML = gallery(f);
   $("#heroVariants").innerHTML = variantsHTML(f, "hero");
   $("#heroBuy").dataset.product = f.id;
   document.querySelectorAll("#heroBuy [data-buy], #heroBuy [data-add]").forEach(b => { b.dataset[b.dataset.buy ? "buy" : "add"] = f.id; });
@@ -137,7 +153,9 @@ document.addEventListener("click", e => {
   const t = e.target.closest("button, a");
   if (!t) return;
   const scope = t.closest("[data-product]");
-  if (t.dataset.add) { addItem(t.dataset.add, scope); openCart(true); }
+  if (t.dataset.thumb) goSlide(Number(t.dataset.thumb));
+  else if (t.dataset.slide) { const n = document.querySelectorAll(".slide").length; goSlide((curSlide() + Number(t.dataset.slide) + n) % n); }
+  else if (t.dataset.add) { addItem(t.dataset.add, scope); openCart(true); }
   else if (t.dataset.buy) { addItem(t.dataset.buy, scope); showCheckout(); }
   else if (t.dataset.inc) change(t.dataset.inc, 1);
   else if (t.dataset.dec) change(t.dataset.dec, -1);
@@ -169,6 +187,11 @@ $("#orderForm").addEventListener("submit", e => {
   $("#sendBox").scrollIntoView({ block: "center" });
 });
 
+const sl = $("#slider");
+if (sl) {
+  sl.addEventListener("scroll", () => document.querySelectorAll(".thumb").forEach((b, i) => b.classList.toggle("on", i === curSlide())), { passive: true });
+  sl.addEventListener("keydown", e => { if (e.key === "ArrowRight") goSlide(curSlide() + 1); if (e.key === "ArrowLeft") goSlide(curSlide() - 1); });
+}
 $("#year").textContent = new Date().getFullYear();
 renderProducts(); renderContact(); renderCart();
 if (location.hash === "#checkout" && cart.length) $("#checkout").hidden = false;
