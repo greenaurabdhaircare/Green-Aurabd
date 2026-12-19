@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Green Aura | প্রাকৃতিক হেয়ার অয়েল ও হেয়ার কেয়ার</title>
+<meta name="description" content="Green Aura Hair Oil - ১০০ml ও ২০০ml সাইজে পাওয়া যায়। অনলাইনে বা WhatsApp এ অর্ডার করুন।">
+<meta name="theme-color" content="#1f3a2d">
+<meta property="og:title" content="Green Aura | প্রাকৃতিক হেয়ার কেয়ার">
+<meta property="og:type" content="website">
+<!-- EDIT: নিজের ডোমেইন কেনার পর এখানে canonical link বসান -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Jost:wght@400;500&family=Noto+Sans+Bengali:wght@400;500;600&family=Noto+Serif+Bengali:wght@500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">মূল অংশে যান</a>
+<header class="site-header">
+  <a class="logo" href="#home" aria-label="Green Aura হোম">Green Aura</a>
+  <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main">
+    <a href="#home">হোম</a><a href="#details">Hair Oil</a><a href="#shop">Shop</a><a href="#about">আমাদের কথা</a><a href="#faq">FAQ</a><a href="#contact">যোগাযোগ</a>
+  </nav>
+  <button class="cart-btn" id="cartBtn" aria-label="কার্ট খুলুন">Cart <span id="cartCount">0</span></button>
+</header>
+<main id="main">
+
+<section class="hero" id="home">
+  <div class="hero-img" id="heroImg"></div>
+  <div class="buy" id="heroBuy" data-product="hair-oil">
+    <h1>Green Aura Hair Oil</h1>
+    <p class="sub">প্রাকৃতিক উপাদানে তৈরি আপনার হেয়ার কেয়ার রুটিন</p>
+    <div class="variants" id="heroVariants"></div>
+    <div class="actions">
+      <button class="btn" data-buy="hair-oil">Buy now</button>
+      <button class="btn ghost" data-add="hair-oil">Add to cart</button>
+    </div>
+  </div>
+</section>
+
+<section class="section intro" aria-labelledby="intro-h">
+  <h2 id="intro-h">প্রকৃতি থেকে শুরু হওয়া যত্ন</h2>
+  <!-- EDIT: নিজের ব্র্যান্ডের গল্প লিখুন -->
+  <p>Green Aura তৈরি হয়েছে তাদের জন্য, যারা চুলের যত্নে সহজ ও নির্ভরযোগ্য কিছু চান। আমরা কম পণ্য বানাই, আর বোতলে কী আছে তা পরিষ্কার জানাই।</p>
+</section>
+
+<section class="section featured" id="details" aria-labelledby="oil-h">
+  <h2 id="oil-h">Hair Oil এর বিস্তারিত</h2>
+  <p id="featuredDesc"></p>
+  <h3>ব্যবহারের নিয়ম</h3>
+  <!-- EDIT: প্রস্তুতকারকের সাথে মিলিয়ে নিন -->
+  <p>হাতের তালুতে কয়েক ফোঁটা তেল নিয়ে হালকা গরম করুন, তারপর চুলের গোড়া ও আগায় লাগান। প্রয়োজন অনুযায়ী পরিমাণ কমবেশি করুন।</p>
+  <h3>উপাদান (Ingredients)</h3>
+  <p class="edit-note">EDIT: বোতলের লেবেলে যেভাবে লেখা আছে, ঠিক সেভাবে উপাদানের তালিকা এখানে দিন।</p>
+  <ul class="ingredients" id="ingredientList"></ul>
+  <h3>পণ্যের তথ্য</h3>
+  <dl class="details" id="detailList"></dl>
+</section>
+
+<section class="section shop" id="shop" aria-labelledby="shop-h">
+  <h2 id="shop-h">Shop</h2>
+  <p class="lead">সব পণ্য <code>script.js</code> ফাইলের তালিকা থেকে আসে। সেখানে নতুন পণ্য যোগ করলেই এখানে দেখা যাবে।</p>
+  <div class="grid" id="productGrid"></div>
+</section>
+
+<section class="section checkout" id="checkout" aria-labelledby="co-h" hidden>
+  <h2 id="co-h">Checkout</h2>
+  <div class="co-wrap">
+    <form id="orderForm" novalidate>
+      <label>নাম (Full name)<input name="name" autocomplete="name" required></label>
+      <label>ফোন নম্বর (Phone)<input name="phone" type="tel" autocomplete="tel" required></label>
+      <label>ইমেইল (ঐচ্ছিক)<input name="email" type="email" autocomplete="email"></label>
+      <label>ডেলিভারি ঠিকানা (Address)<textarea name="address" rows="3" autocomplete="street-address" required></textarea></label>
+      <label>জেলা / শহর (City)<input name="city" autocomplete="address-level2" required></label>
+      <label>অর্ডারের নোট (ঐচ্ছিক)<textarea name="notes" rows="2"></textarea></label>
+      <p class="form-error" id="formError" role="alert"></p>
+      <button class="btn" type="submit">অর্ডার দেখুন (Review order)</button>
+    </form>
+    <aside class="summary" aria-live="polite">
+      <h3>আপনার অর্ডার</h3>
+      <div id="summaryItems"></div>
+      <p class="total">মোট <strong id="summaryTotal"></strong></p>
+      <div id="sendBox" hidden>
+        <p>অর্ডার প্রস্তুত। কীভাবে পাঠাবেন বেছে নিন:</p>
+        <a class="btn wa" id="waSend" href="#" target="_blank" rel="noopener">WhatsApp এ অর্ডার করুন</a>
+        <a class="btn ghost" id="mailSend" href="#">Email এ পাঠান</a>
+        <button class="btn ghost" id="copyOrder" type="button">অর্ডার কপি করুন</button>
+        <p class="note" id="sendNote"></p>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="section about" id="about" aria-labelledby="about-h">
+  <h2 id="about-h">আমাদের কথা (About Green Aura)</h2>
+  <!-- EDIT: ব্র্যান্ড ও প্রতিষ্ঠাতার আসল গল্প লিখুন -->
+  <p>Green Aura একটি স্বাধীন বাংলাদেশি হেয়ার কেয়ার ব্র্যান্ড। আমরা বিশ্বাস করি, চুলের যত্ন হওয়া উচিত সহজ, সৎ এবং বোঝার মতো।</p>
+  <h3>আমরা যা বিশ্বাস করি</h3>
+  <ul class="values">
+    <li><strong>প্রাকৃতিক উপাদান।</strong> সব উপাদানের পূর্ণ তালিকা দেওয়া থাকে।</li>
+    <li><strong>ছোট পণ্যতালিকা।</strong> কম পণ্য, কিন্তু যত্ন করে বানানো।</li>
+    <li><strong>সৎ কথা।</strong> আমরা অতিরঞ্জিত ফলাফলের দাবি করি না।</li>
+  </ul>
+</section>
+
+<section class="section faq" id="faq" aria-labelledby="faq-h">
+  <h2 id="faq-h">সচরাচর জিজ্ঞাসা (FAQ)</h2>
+  <!-- EDIT: নিচের উত্তরগুলো আপনার নিজের নিয়ম অনুযায়ী বদলান -->
+  <details><summary>কীভাবে অর্ডার করব?</summary><p>পণ্য Add to cart করে Checkout ফর্ম পূরণ করুন, তারপর WhatsApp বা Email এ অর্ডার পাঠান।</p></details>
+  <details><summary>পেমেন্ট কীভাবে করব?</summary><p>EDIT: এখানে আপনার পেমেন্ট পদ্ধতি লিখুন (যেমন ক্যাশ অন ডেলিভারি, bKash)। অর্ডার পাওয়ার পর আমরা পেমেন্টের তথ্য জানিয়ে দেব।</p></details>
+  <details><summary>ডেলিভারি কতদিনে হবে?</summary><p>EDIT: ডেলিভারি এলাকা, চার্জ ও সময় লিখুন।</p></details>
+  <details><summary>পণ্য ফেরত বা বদল করা যাবে?</summary><p>EDIT: আপনার রিটার্ন পলিসি লিখুন।</p></details>
+  <details><summary>এই তেল কি আমার চুলের জন্য ঠিক হবে?</summary><p>ব্যবহারের আগে উপাদানের তালিকা দেখে নিন। অ্যালার্জি বা মাথার ত্বকের সমস্যা থাকলে আগে অল্প জায়গায় পরীক্ষা করুন এবং চিকিৎসকের পরামর্শ নিন।</p></details>
+</section>
+
+<section class="section contact" id="contact" aria-labelledby="ct-h">
+  <h2 id="ct-h">যোগাযোগ (Contact us)</h2>
+  <p>অর্ডার বা পণ্য নিয়ে প্রশ্ন থাকলে আমাদের জানান।</p>
+  <ul class="contact-list" id="contactList"></ul>
+</section>
+</main>
+
+<footer class="site-footer">
+  <p class="flogo">Green Aura</p>
+  <p>&copy; <span id="year"></span> Green Aura. সর্বস্বত্ব সংরক্ষিত।</p>
+</footer>
+
+<div class="overlay" id="overlay" hidden></div>
+<aside class="drawer" id="drawer" aria-label="শপিং কার্ট" aria-hidden="true">
+  <div class="drawer-head"><h2>আপনার Cart</h2><button id="closeCart" aria-label="কার্ট বন্ধ করুন">Close</button></div>
+  <div id="cartItems"></div>
+  <div class="drawer-foot">
+    <p class="total">Subtotal <strong id="cartTotal"></strong></p>
+    <button class="btn" id="goCheckout">Checkout</button>
+  </div>
+</aside>
+<script src="script.js"></script>
+</body>
+</html>
