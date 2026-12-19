@@ -5,7 +5,8 @@
 // 1. Store settings (EDIT)
 const STORE = {
   currency: "৳",                  // টাকার চিহ্ন
-  whatsappNumber: "",             // EDIT: শুধু সংখ্যা, দেশের কোডসহ, যেমন "8801XXXXXXXXX". আসল নম্বর পাওয়ার আগে খালি রাখুন।
+  whatsappNumber: "8801332601118", // দেশের কোডসহ শুধু সংখ্যা
+  phone: "01332601118",           // যোগাযোগ পেজে দেখানো ফোন নম্বর
   email: "",                      // EDIT: অর্ডারের ইমেইল
   contact: { instagram: "", facebook: "", address: "" }, // EDIT: ঐচ্ছিক
   deliveryNote: "ডেলিভারি চার্জ ও পেমেন্টের তথ্য অর্ডার পাওয়ার পর Green Aura জানিয়ে দেবে." // EDIT
@@ -29,10 +30,25 @@ const PRODUCTS = [
       { src: "bottles.jpg",     alt: "সাজানো Green Aura বোতলের সারি" }
     ],
     short: "আমাদের সিগনেচার হেয়ার অয়েল।",
-    description: "EDIT: এখানে নিজের ভাষায় তেলের বর্ণনা লিখুন। প্রমাণ ছাড়া চিকিৎসা বা নিশ্চিত ফলাফলের দাবি করবেন না।",
-    ingredients: ["EDIT: উপাদান ১", "EDIT: উপাদান ২", "EDIT: উপাদান ৩"],
-    details: { "সাইজ": "100ml / 200ml", "চুলের ধরন": "EDIT", "তৈরি": "EDIT" },
-    placeholder: true             // আসল তথ্য দেওয়ার পর false করুন
+    // বিস্তারিত লেখা। প্রতিটি অংশ বদলানো যাবে।
+    description: {
+      title: "✨ প্রাকৃতিকভাবে চুলের যত্ন নিন ✨",
+      subtitle: "বিশুদ্ধ হার্বাল হেয়ার অয়েলের শক্তি আবিষ্কার করুন",
+      text: "সুস্থ, উজ্জ্বল চুলের শুরু সঠিক যত্নে। আমাদের ন্যাচারাল হেয়ার অয়েল তৈরি হয়েছে ঐতিহ্যবাহী ভেষজ উপাদান ও পুষ্টিকর তেলের মিশ্রণে, যা নিয়মিত স্কাল্প ও চুলের গোড়ায় ম্যাসাজ করে ব্যবহারের জন্য।",
+      benefitsTitle: "🌿 কেন আমাদের হেয়ার অয়েল বেছে নেবেন?",
+      benefits: [
+        "✔ ঐতিহ্যবাহী ভেষজ উপাদানের মিশ্রণ",
+        "✔ স্কাল্পে ম্যাসাজ করে ব্যবহারের উপযোগী",
+        "✔ চুলে আনে কোমলতা ও মসৃণ অনুভূতি",
+        "✔ প্রাকৃতিক উপাদানে তৈরি",
+        "✔ প্রায় সব ধরনের চুলের জন্য"
+      ],
+      closing: "👉 প্রকৃতিকে বেছে নিন। আত্মবিশ্বাস বেছে নিন। সুস্থ চুল বেছে নিন।",
+      note: "ফলাফল ব্যক্তিভেদে ভিন্ন হতে পারে।"
+    },
+    ingredients: ["আমলা", "শিকাকাই", "পেঁয়াজ", "অ্যালোভেরা", "ভৃঙ্গরাজ", "ইত্যাদি"],
+    details: { "সাইজ": "100ml / 200ml", "চুলের ধরন": "প্রায় সব ধরনের চুলের জন্য", "তৈরি": "কোনো মেশিনের সহায়তা ছাড়া, প্রাকৃতিক উপায়ে" },
+    placeholder: false             // আসল তথ্য দেওয়ার পর false করুন
   }
 ];
 
@@ -85,7 +101,8 @@ function renderProducts() {
   $("#heroVariants").innerHTML = variantsHTML(f, "hero");
   $("#heroBuy").dataset.product = f.id;
   document.querySelectorAll("#heroBuy [data-buy], #heroBuy [data-add]").forEach(b => { b.dataset[b.dataset.buy ? "buy" : "add"] = f.id; });
-  $("#featuredDesc").textContent = f.description;
+  const d = f.description;
+  $("#featuredDesc").innerHTML = `<p class="lead-h">${esc(d.title)}</p><p class="lead-sub">${esc(d.subtitle)}</p><p>${esc(d.text)}</p><h3>${esc(d.benefitsTitle)}</h3><ul class="benefits">${d.benefits.map(x => `<li>${esc(x)}</li>`).join("")}</ul><p><strong>${esc(d.closing)}</strong></p><p class="small">${esc(d.note)}</p>`;
   $("#ingredientList").innerHTML = f.ingredients.map(i => `<li>${esc(i)}</li>`).join("");
   $("#detailList").innerHTML = Object.entries(f.details).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("");
   fixImgs();
@@ -93,6 +110,7 @@ function renderProducts() {
 
 function renderContact() {
   const c = STORE.contact, items = [];
+  if (STORE.phone) items.push(`<li>ফোন: <a href="tel:+88${esc(STORE.phone)}">${esc(STORE.phone)}</a></li>`);
   if (STORE.whatsappNumber) items.push(`<li>WhatsApp: <a href="https://wa.me/${esc(STORE.whatsappNumber)}" target="_blank" rel="noopener">মেসেজ করুন</a></li>`);
   if (STORE.email) items.push(`<li>Email: <a href="mailto:${esc(STORE.email)}">${esc(STORE.email)}</a></li>`);
   if (c.instagram) items.push(`<li>Instagram: <a href="${esc(c.instagram)}" target="_blank" rel="noopener">ফলো করুন</a></li>`);
